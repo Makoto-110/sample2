@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ガチャゲーム</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  color: #333;
+}
+
+#result {
+  margin-top: 20px;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  background-color: #ff7f50;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #ff5722;
+}
+
+.card {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 15px;
+  display: inline-block;
+  background-color: white;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.rarity-N { color: gray; }
+.rarity-R { color: blue; }
+.rarity-SR { color: purple; }
+.rarity-SSR { color: gold; }
+</style>
+</head>
+<body>
+
+<h1>🎰 ガチャゲーム</h1>
+<button onclick="drawGacha()">ガチャを引く！</button>
+
+<div id="result"></div>
+
+<script>
+const items = [
+  { name: "スライム", rarity: "N", weight: 50 },
+  { name: "ゴブリン", rarity: "N", weight: 30 },
+  { name: "ナイト", rarity: "R", weight: 12 },
+  { name: "ドラゴン", rarity: "SR", weight: 6 },
+  { name: "フェニックス", rarity: "SSR", weight: 2 }
+];
+
+function drawGacha() {
+  const totalWeight = items.reduce((sum, item) => sum + item.weight, 0);
+  let random = Math.random() * totalWeight;
+
+  for (let item of items) {
+    if (random < item.weight) {
+      displayResult(item);
+      return;
+    }
+    random -= item.weight;
+  }
+}
+
+function displayResult(item) {
+  const resultDiv = document.getElementById("result");
+  resultDiv.innerHTML = `
+    <div class="card">
+      <div class="rarity-${item.rarity}">${item.rarity}</div>
+      <div>${item.name}</div>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
